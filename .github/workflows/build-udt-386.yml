@@ -19,8 +19,19 @@ jobs:
       - name: Download dependencies
         run: go mod download
 
-      - name: Build Linux 386
+      - name: 
+        env:      - name: Build Linux 386
         env:
+          GOOS: linux
+          GOARCH: 386
+          CGO_ENABLED: 0
+        run: go build -v -trimpath -o udt ./cmd/udt
+
+      - name: Verify binary
+        run: |
+          file udt
+          ls -lh udt
+          test -s udt
           GOOS: linux
           GOARCH: 386
           CGO_ENABLED: 0
