@@ -1,0 +1,33 @@
+
+name: Build UDT for iSH
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.x'
+
+      - name: Download dependencies
+        run: go mod download
+
+      - name: Build Linux 386
+        env:
+          GOOS: linux
+          GOARCH: 386
+          CGO_ENABLED: 0
+        run: go build -v -trimpath -o udt ./cmd/udt
+
+      - name: Upload binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: udt-linux-386
+          path: udt
